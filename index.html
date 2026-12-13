@@ -48,13 +48,8 @@
   .brand h1{font-family:var(--serif); font-size:26px; font-weight:900; letter-spacing:.5px}
   .brand h1 .kr{color:var(--jeok)}
   .brand p{font-size:12px; color:var(--ink-soft); letter-spacing:2.5px; text-transform:uppercase}
-  .credit-box{display:flex; align-items:center; gap:12px}
-  .credit-balance{font-size:14px; font-weight:600; background:var(--card); border:1px solid var(--line);
-    border-radius:999px; padding:7px 16px}
-  .credit-balance b{color:var(--jeok); font-size:16px}
   button{font-family:var(--sans); cursor:pointer; border:none; border-radius:8px; font-weight:600; transition:transform .15s, box-shadow .15s}
   button:hover{transform:translateY(-1px)}
-  .btn-buy{background:var(--ink); color:var(--hanji); padding:10px 18px; font-size:14px}
   .btn-primary{background:var(--jeok); color:#fdf6e9; padding:15px 34px; font-size:16px; letter-spacing:.5px;
     box-shadow:0 4px 14px rgba(192,57,43,.3)}
   .btn-ghost{background:transparent; color:var(--ink-soft); border:1px solid var(--line); padding:9px 16px; font-size:13px}
@@ -75,7 +70,7 @@
   .person h3 .kr{color:var(--cheong); font-size:15px; margin-left:6px}
   .person .hint{font-size:13px; color:var(--ink-soft); margin-bottom:14px}
   label{display:block; font-size:12px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:var(--ink-soft); margin:14px 0 6px}
-  input[type="date"], input[type="time"], input[type="text"]{width:100%; padding:12px 14px; font-size:16px; font-family:var(--sans);
+  input[type="date"], input[type="time"], input[type="text"], input[type="email"]{width:100%; padding:12px 14px; font-size:16px; font-family:var(--sans);
     border:1px solid var(--line); border-radius:8px; background:#fffdf6; color:var(--ink)}
   input:focus{outline:2px solid var(--hwang); outline-offset:1px}
   .time-note{font-size:12px; color:var(--ink-soft); margin-top:6px}
@@ -130,17 +125,26 @@
   .dist-row .bar{height:12px; background:var(--hanji-deep); border-radius:6px; overflow:hidden}
   .dist-row .fill{height:100%; border-radius:6px}
   .dist-name{font-weight:600}
-  /* deep / locked */
-  .deep-card{min-height:190px; display:flex; flex-direction:column}
-  .deep-card .lock{font-family:var(--serif); font-size:26px; color:var(--hwang)}
-  .deep-card .price{margin-top:auto; padding-top:16px; display:flex; align-items:center; justify-content:space-between; gap:10px}
-  .price .cost{font-weight:700; font-size:14px}
-  .price .cost b{color:var(--jeok)}
-  .btn-unlock{background:var(--ink); color:var(--hanji); padding:10px 18px; font-size:14px}
-  .deep-content{display:none; margin-top:10px}
-  .deep-card.unlocked .deep-content{display:block}
-  .deep-card.unlocked .lock, .deep-card.unlocked .price{display:none}
+  /* deep sections (shown in full after email) */
+  .deep-content{margin-top:10px}
+  .deep-teaser{font-style:italic}
   .hour-pillars{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:12px}
+  /* email gate */
+  .email-gate{max-width:680px; margin:48px auto 0; text-align:center; padding:40px 34px}
+  .email-gate h4{font-family:var(--serif); font-size:26px; font-weight:900; margin-bottom:8px}
+  .email-gate h4 .kr{color:var(--jeok); font-size:17px; margin-left:8px}
+  .gate-includes{display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin:18px 0 6px}
+  .gate-includes span{font-size:12.5px; font-weight:600; background:var(--hanji-deep);
+    border:1px solid var(--line); border-radius:999px; padding:4px 12px}
+  .email-gate label{text-align:left}
+  .email-row{display:flex; gap:10px}
+  .email-row input{flex:1}
+  .email-row button{white-space:nowrap}
+  .email-error{display:none; margin-top:12px; color:var(--jeok); font-weight:600; font-size:14px}
+  .email-note{margin-top:16px; font-size:12.5px; color:var(--ink-soft)}
+  .email-saved{text-align:center; color:var(--ink-soft); font-size:13.5px; margin-top:36px}
+  .email-saved .btn-ghost{margin-left:10px}
+  @media (max-width:560px){ .email-row{flex-direction:column} .email-gate{padding:30px 20px} }
   /* notes / footer */
   .notes{margin-top:56px; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:28px}
   .notes h4{font-family:var(--serif); font-size:17px; margin-bottom:10px}
@@ -148,24 +152,6 @@
   footer{margin-top:60px}
   footer .inner{max-width:1080px; margin:0 auto; padding:34px 20px 44px; text-align:center; color:var(--ink-soft); font-size:13px}
   footer .kr{font-family:var(--serif); font-size:16px; color:var(--ink); margin-bottom:8px}
-  /* modal */
-  .modal-backdrop{display:none; position:fixed; inset:0; background:rgba(34,37,42,.55); z-index:60;
-    align-items:center; justify-content:center; padding:20px}
-  .modal-backdrop.open{display:flex}
-  .modal{background:var(--hanji); border-radius:16px; max-width:560px; width:100%; padding:36px; position:relative;
-    box-shadow:0 24px 60px rgba(0,0,0,.3); max-height:90vh; overflow:auto}
-  .modal h3{font-family:var(--serif); font-size:24px; font-weight:900; margin-bottom:6px}
-  .modal .sub{color:var(--ink-soft); font-size:14px; margin-bottom:22px}
-  .modal .close{position:absolute; top:14px; right:16px; background:none; font-size:22px; color:var(--ink-soft)}
-  .packs{display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:14px}
-  .pack{border:1px solid var(--line); border-radius:12px; padding:20px 14px; text-align:center; background:var(--card)}
-  .pack.popular{border:2px solid var(--jeok)}
-  .pack .credits{font-family:var(--serif); font-size:28px; font-weight:900}
-  .pack .credits small{font-size:13px; color:var(--ink-soft)}
-  .pack .usd{font-size:18px; font-weight:700; margin:4px 0 12px}
-  .pack button{width:100%; padding:10px; background:var(--jeok); color:#fdf6e9; font-size:14px}
-  .modal .sample-note{margin-top:20px; font-size:13px; color:var(--ink-soft); background:var(--hanji-deep);
-    border-radius:8px; padding:12px 14px}
   .toast{position:fixed; bottom:26px; left:50%; transform:translateX(-50%) translateY(80px); background:var(--ink);
     color:var(--hanji); padding:13px 24px; border-radius:999px; font-size:14px; font-weight:600; z-index:70;
     transition:transform .3s; box-shadow:0 10px 30px rgba(0,0,0,.25); max-width:92vw; text-align:center}
@@ -194,10 +180,6 @@
         <p>Korean Saju · Designed in Korea</p>
       </div>
     </div>
-    <div class="credit-box">
-      <span class="credit-balance">Credits <b id="creditCount">3</b></span>
-      <button class="btn-buy" id="buyBtn" type="button">Buy credits</button>
-    </div>
   </div>
 </header>
 
@@ -213,12 +195,12 @@
     <div class="inputs">
       <div class="person">
         <h3>You <span class="kr">본인</span></h3>
-        <p class="hint">Your birth date is enough for the free reading.</p>
+        <p class="hint">Your birth date is enough to see your three pillars.</p>
         <label for="dateA">Birth date</label>
         <input type="date" id="dateA" min="1920-01-01" max="2026-12-31">
         <label for="timeA">Birth time (optional)</label>
         <input type="time" id="timeA">
-        <p class="time-note"><span class="tag">CREDIT</span> Used only in the full four-pillar reading.</p>
+        <p class="time-note"><span class="tag">선택 · OPTIONAL</span> Used in the full four-pillar reading, shown after your email.</p>
       </div>
       <div class="heart" aria-hidden="true">合</div>
       <div class="person">
@@ -228,11 +210,12 @@
         <input type="date" id="dateB" min="1920-01-01" max="2026-12-31">
         <label for="timeB">Birth time (optional)</label>
         <input type="time" id="timeB">
-        <p class="time-note"><span class="tag">CREDIT</span> Used only in the full four-pillar reading.</p>
+        <p class="time-note"><span class="tag">선택 · OPTIONAL</span> Used in the full four-pillar reading, shown after your email.</p>
       </div>
     </div>
     <div class="actions">
       <button class="btn-primary" id="readBtn" type="button">Read our compatibility · 궁합 보기</button>
+      <p class="time-note" style="margin-top:12px">See both three-pillar charts first — then leave your email to open the full reading, every card at once.</p>
       <div class="form-error" id="formError"></div>
     </div>
   </section>
@@ -241,10 +224,10 @@
 
   <section class="notes">
     <h4>How this reading is calculated · 계산 안내</h4>
-    <p><b>Three pillars, honestly labelled.</b> Without a birth time there is no hour pillar (시주), so this free reading uses the year, month and day pillars only. It is a real reading, but a partial one — the full four-pillar reading is available with credits above.</p>
+    <p><b>Three pillars, honestly labelled.</b> Without a birth time there is no hour pillar (시주), so the three-pillar reading uses the year, month and day pillars only. It is a real reading, but a partial one — add both birth times and the full four-pillar section, shown after your email, completes the chart.</p>
     <p><b>Manseryeok basis.</b> Pillar calculation follows the Korean manseryeok (만세력) tradition, the same lunisolar and solar-term data published by KASI (Korea Astronomy and Space Science Institute). The year pillar turns at Ipchun (입춘, around 4 February), not on 1 January. The day pillar follows the unbroken 60-day sexagenary cycle. In this sample, month-pillar boundaries use fixed solar-term dates as an <b>approximation</b> — births within a day of a solar term may shift month pillar in the production engine.</p>
     <p><b>No score.</b> Obang does not invent a compatibility percentage. You get a stage — Strong match or Growing match — and the reasons behind it, card by card.</p>
-    <p><b>For entertainment purposes only.</b> Saju is a cultural tradition, not a science, and this reading is not medical, financial or relationship advice. Your birth dates stay in your browser; nothing is sent anywhere in this sample.</p>
+    <p><b>For entertainment purposes only.</b> Saju is a cultural tradition, not a science, and this reading is not medical, financial or relationship advice. Your birth dates stay in your browser. In this sample your email is stored only in this browser (localStorage) and is not sent to or stored on a server; nothing is sent anywhere.</p>
   </section>
 </main>
 
@@ -252,36 +235,9 @@
   <div class="dancheong" aria-hidden="true"></div>
   <div class="inner">
     <div class="kr">오방 · Obang — Korean Saju, designed in Korea</div>
-    <p>Free sample reading · Credits unlock deeper sections · Payment is not connected yet in this sample.</p>
-    <p style="margin-top:10px"><button class="btn-ghost" id="resetBtn" type="button">Reset demo credits</button></p>
+    <p>Free sample reading · Leave your email to see the full reading · In this sample your email is stored only in this browser and is not sent to a server.</p>
   </div>
 </footer>
-
-<div class="modal-backdrop" id="pricingModal" role="dialog" aria-modal="true" aria-labelledby="pricingTitle">
-  <div class="modal">
-    <button class="close" id="modalClose" type="button" aria-label="Close">×</button>
-    <h3 id="pricingTitle">Credits <span style="color:var(--jeok)">크레딧</span></h3>
-    <p class="sub" id="pricingSub">Credits unlock the deeper readings — four pillars, love timing, conflict patterns and your yearly fortune.</p>
-    <div class="packs">
-      <div class="pack">
-        <div class="credits">10 <small>credits</small></div>
-        <div class="usd">$4.99</div>
-        <button type="button" data-pack="10">Choose</button>
-      </div>
-      <div class="pack popular">
-        <div class="credits">25 <small>credits</small></div>
-        <div class="usd">$9.99</div>
-        <button type="button" data-pack="25">Choose</button>
-      </div>
-      <div class="pack">
-        <div class="credits">60 <small>credits</small></div>
-        <div class="usd">$19.99</div>
-        <button type="button" data-pack="60">Choose</button>
-      </div>
-    </div>
-    <p class="sample-note">Sample build: payment is not connected yet, so choosing a pack adds demo credits to this browser only. No card is charged.</p>
-  </div>
-</div>
 
 <div class="toast" id="toast"></div>
 
@@ -437,24 +393,13 @@ function elementRelation(a, b){
   return {kind:"b-controls-a", verdict:"watch"};
 }
 
-/* ================= credits ================= */
-var CREDIT_KEY = "obang_credits", UNLOCK_KEY = "obang_unlocked";
-function getCredits(){
-  var v = localStorage.getItem(CREDIT_KEY);
-  if (v === null){ localStorage.setItem(CREDIT_KEY, "3"); return 3; }
-  return parseInt(v, 10) || 0;
+/* ================= email gate ================= */
+var EMAIL_KEY = "obang_email";
+function getEmail(){
+  try { return localStorage.getItem(EMAIL_KEY) || ""; } catch(e){ return ""; }
 }
-function setCredits(n){
-  localStorage.setItem(CREDIT_KEY, String(n));
-  document.getElementById("creditCount").textContent = n;
-}
-function getUnlocked(){
-  try { return JSON.parse(localStorage.getItem(UNLOCK_KEY) || "[]"); }
-  catch(e){ return []; }
-}
-function markUnlocked(id){
-  var u = getUnlocked();
-  if (u.indexOf(id) < 0){ u.push(id); localStorage.setItem(UNLOCK_KEY, JSON.stringify(u)); }
+function isValidEmail(v){
+  return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(v || "").trim());
 }
 
 /* ================= rendering ================= */
@@ -512,13 +457,13 @@ function relationCard(title, kr, verdict, verdictLabel, bodyHtml, accent){
 }
 
 var DEEP_SECTIONS = [
-  {id:"four-pillar", cost:5, title:"Full four-pillar reading", kr:"사주 전체",
+  {id:"four-pillar", title:"Full four-pillar reading", kr:"사주 전체",
    teaser:"Add both birth times and read the hour pillar (시주) — late-life direction, children, and the part of the chart the free reading cannot see."},
-  {id:"love-timing", cost:5, title:"Love timing", kr:"연애운 시기",
+  {id:"love-timing", title:"Love timing", kr:"연애운 시기",
    teaser:"Which years stir your spouse palace, and when this pairing is traditionally said to deepen, marry, or need patience."},
-  {id:"conflict", cost:3, title:"Conflict patterns", kr:"갈등 패턴",
+  {id:"conflict", title:"Conflict patterns", kr:"갈등 패턴",
    teaser:"Where your elements press on each other, how arguments between you usually start, and the sentence that ends them."},
-  {id:"yearly", cost:5, title:"This year's fortune together", kr:"올해 운세",
+  {id:"yearly", title:"This year's fortune together", kr:"올해 운세",
    teaser:"How the current year's pillar lands on both charts — what to push, what to protect, month by month in outline."}
 ];
 
@@ -527,7 +472,7 @@ function deepContent(id, r){
   var dmA = STEMS[a.day.stem], dmB = STEMS[b.day.stem];
   if (id === "four-pillar"){
     if (!r.timeA || !r.timeB)
-      return '<p>Enter both birth times above, then read again — the hour pillar needs them.</p>';
+      return '<p>Enter both birth times above, then read again — the hour pillar needs them. Your email is remembered in this browser, so the full reading stays open.</p>';
     var hA = hourPillar(a.day.stem, parseInt(r.timeA.split(":")[0], 10));
     var hB = hourPillar(b.day.stem, parseInt(r.timeB.split(":")[0], 10));
     var rel = branchRelation(hA.branch, hB.branch);
@@ -583,7 +528,7 @@ function deepContent(id, r){
   return "";
 }
 
-function renderResults(r){
+function renderResults(r, revealedArg){
   var a = r.a, b = r.b;
   var dmA = STEMS[a.day.stem], dmB = STEMS[b.day.stem];
   var dmRel = elementRelation(dmA.element, dmB.element);
@@ -631,27 +576,44 @@ function renderResults(r){
   while (strengths.length < 2) strengths.push("A neutral chart pairing takes its colour from effort — nothing here blocks a good relationship.");
   if (!friction.length) friction.push("No classic clash in the three pillars. The risk for this pairing is comfort: keep choosing each other on purpose.");
 
-  var unlocked = getUnlocked();
+  var revealed = (typeof revealedArg !== "undefined") ? revealedArg : !!getEmail();
+
   var deepCards = DEEP_SECTIONS.map(function(s){
-    var isOpen = unlocked.indexOf(s.id) >= 0;
-    return '<article class="card deep-card' + (isOpen ? " unlocked" : "") + '" id="deep-' + s.id + '">' +
-      '<div class="lock" aria-hidden="true">잠금 · LOCKED</div>' +
+    return '<article class="card deep-card" id="deep-' + s.id + '">' +
       '<h4>' + s.title + ' <span class="kr">' + s.kr + '</span></h4>' +
-      '<p>' + s.teaser + '</p>' +
-      '<div class="deep-content">' + (isOpen ? deepContent(s.id, r) : "") + '</div>' +
-      '<div class="price"><span class="cost"><b>' + s.cost + '</b> credits</span>' +
-      '<button class="btn-unlock" type="button" data-unlock="' + s.id + '" data-cost="' + s.cost + '">Unlock</button></div>' +
+      '<p class="deep-teaser">' + s.teaser + '</p>' +
+      '<div class="deep-content">' + deepContent(s.id, r) + '</div>' +
       '</article>';
   }).join("");
 
-  document.getElementById("results").innerHTML =
-    '<div class="results-head">' +
-      '<div class="stage">' + stage + '<span class="kr">' + stageKr + '</span></div>' +
-      '<p>' + dmA.name + ' meets ' + dmB.name + '. Three pillars each, read card by card below — ' +
-      'the deeper sections open with credits.</p></div>' +
+  var emailGate =
+    '<section class="card email-gate" id="emailGate">' +
+      '<div class="seal" style="margin:0 auto 18px" aria-hidden="true">合</div>' +
+      '<h4>See your full reading<span class="kr">전체 풀이 보기</span></h4>' +
+      '<p>Your three pillars are above. Leave your email and every remaining card opens at once — ' +
+      'the whole story of this pairing, nothing held back.</p>' +
+      '<div class="gate-includes">' +
+        '<span>Day master relation 일간 관계</span><span>Spouse palace 배우자궁</span>' +
+        '<span>Year &amp; month branches 년지·월지</span><span>Five elements 오행 분포</span>' +
+        '<span>Strengths &amp; friction 강점과 마찰</span><span>Four pillars 사주 전체</span>' +
+        '<span>Love timing 연애운 시기</span><span>Conflict patterns 갈등 패턴</span>' +
+        '<span>Yearly fortune 올해 운세</span>' +
+      '</div>' +
+      '<label for="emailInput">Email</label>' +
+      '<div class="email-row">' +
+        '<input type="email" id="emailInput" placeholder="you@example.com" autocomplete="email" inputmode="email">' +
+        '<button class="btn-primary" id="emailBtn" type="button">Show my full reading · 전체 보기</button>' +
+      '</div>' +
+      '<div class="email-error" id="emailError" role="alert"></div>' +
+      '<p class="email-note">In this sample your email is stored only in this browser (localStorage) ' +
+      'and is not sent to or stored on a server. No account, no spam — it simply opens the reading.</p>' +
+    '</section>';
 
-    '<h3 class="section-title">Your three pillars <span class="kr">삼주</span></h3>' +
-    '<div class="grid grid-2">' + personCard("You", "본인", a) + personCard("Your partner", "연인", b) + '</div>' +
+  var fullReading =
+    '<div id="fullReading">' +
+    '<p class="email-saved">전체 풀이가 열렸어요 · Your full reading is open. In this sample your email (' +
+      esc(getEmail()) + ') is stored only in this browser (localStorage) and is not sent to a server.' +
+      '<button class="btn-ghost" id="changeEmailBtn" type="button">Use a different email</button></p>' +
 
     '<h3 class="section-title">The relationship, card by card <span class="kr">궁합 풀이</span></h3>' +
     '<div class="grid grid-2">' +
@@ -680,11 +642,26 @@ function renderResults(r){
         friction.slice(0, 2).map(function(s){ return "<p>· " + esc(s) + "</p>"; }).join("")) +
     '</div>' +
 
-    '<h3 class="section-title">Go deeper with credits <span class="kr">크레딧 심화</span></h3>' +
-    '<div class="grid grid-2">' + deepCards + '</div>';
+    '<h3 class="section-title">Go deeper <span class="kr">심화 풀이</span></h3>' +
+    '<div class="grid grid-2">' + deepCards + '</div>' +
+    '</div>';
+
+  document.getElementById("results").innerHTML =
+    '<div class="results-head">' +
+      '<div class="stage">' + stage + '<span class="kr">' + stageKr + '</span></div>' +
+      '<p>' + dmA.name + ' meets ' + dmB.name + '. ' +
+      (revealed
+        ? 'Three pillars each, then the full reading card by card — everything is open below.'
+        : 'Your three pillars are below. Leave your email and the full reading opens — every card, all at once.') +
+      '</p></div>' +
+
+    '<h3 class="section-title">Your three pillars <span class="kr">삼주</span></h3>' +
+    '<div class="grid grid-2">' + personCard("You", "본인", a) + personCard("Your partner", "연인", b) + '</div>' +
+
+    (revealed ? fullReading : emailGate);
 
   document.getElementById("results").style.display = "block";
-  bindUnlockButtons();
+  bindEmailGate();
 }
 
 function toast(msg){
@@ -694,64 +671,44 @@ function toast(msg){
   setTimeout(function(){ t.classList.remove("show"); }, 3200);
 }
 
-function openPricing(note){
-  if (note) document.getElementById("pricingSub").textContent = note;
-  document.getElementById("pricingModal").classList.add("open");
-}
-function closePricing(){
-  document.getElementById("pricingModal").classList.remove("open");
-}
-
-function bindUnlockButtons(){
-  var btns = document.querySelectorAll("[data-unlock]");
-  btns.forEach(function(btn){
-    btn.addEventListener("click", function(){
-      var id = btn.getAttribute("data-unlock");
-      var cost = parseInt(btn.getAttribute("data-cost"), 10);
-      if (id === "four-pillar" && lastReading && (!lastReading.timeA || !lastReading.timeB)){
-        toast("Enter both birth times first — the hour pillar needs them. No credits spent.");
-        document.getElementById("timeA").focus();
+function bindEmailGate(){
+  var btn = document.getElementById("emailBtn");
+  if (btn){
+    var submit = function(){
+      var input = document.getElementById("emailInput");
+      var err = document.getElementById("emailError");
+      var value = input.value.trim();
+      if (!isValidEmail(value)){
+        err.textContent = "Please enter a valid email address to see the full reading.";
+        err.style.display = "block";
+        input.focus();
         return;
       }
-      var balance = getCredits();
-      if (balance < cost){
-        openPricing("You have " + balance + " credits and this section needs " + cost +
-          ". Choose a pack to keep reading.");
-        return;
-      }
-      setCredits(balance - cost);
-      markUnlocked(id);
-      var card = document.getElementById("deep-" + id);
-      card.classList.add("unlocked");
-      card.querySelector(".deep-content").innerHTML = deepContent(id, lastReading);
-      toast("Unlocked · " + cost + " credits used, " + (balance - cost) + " left.");
+      try { localStorage.setItem(EMAIL_KEY, value); } catch(e){}
+      renderResults(lastReading, true);
+      toast("전체 풀이가 열렸어요 · Your full reading is open.");
+      var full = document.getElementById("fullReading");
+      if (full) full.scrollIntoView({behavior:"smooth"});
+    };
+    btn.addEventListener("click", submit);
+    document.getElementById("emailInput").addEventListener("keydown", function(e){
+      if (e.key === "Enter"){ e.preventDefault(); submit(); }
     });
-  });
+  }
+  var change = document.getElementById("changeEmailBtn");
+  if (change){
+    change.addEventListener("click", function(){
+      try { localStorage.removeItem(EMAIL_KEY); } catch(e){}
+      renderResults(lastReading, false);
+      var gate = document.getElementById("emailGate");
+      if (gate) gate.scrollIntoView({behavior:"smooth"});
+      var input = document.getElementById("emailInput");
+      if (input) input.focus();
+    });
+  }
 }
 
 function init(){
-  setCredits(getCredits());
-  document.getElementById("buyBtn").addEventListener("click", function(){
-    openPricing("Credits unlock the deeper readings — four pillars, love timing, conflict patterns and your yearly fortune.");
-  });
-  document.getElementById("modalClose").addEventListener("click", closePricing);
-  document.getElementById("pricingModal").addEventListener("click", function(e){
-    if (e.target === this) closePricing();
-  });
-  document.querySelectorAll("[data-pack]").forEach(function(btn){
-    btn.addEventListener("click", function(){
-      var n = parseInt(btn.getAttribute("data-pack"), 10);
-      setCredits(getCredits() + n);
-      closePricing();
-      toast(n + " demo credits added. Payment is not connected in this sample.");
-    });
-  });
-  document.getElementById("resetBtn").addEventListener("click", function(){
-    localStorage.removeItem(CREDIT_KEY);
-    localStorage.removeItem(UNLOCK_KEY);
-    setCredits(getCredits());
-    toast("Demo reset — 3 free credits restored.");
-  });
   document.getElementById("readBtn").addEventListener("click", function(){
     var dateA = document.getElementById("dateA").value;
     var dateB = document.getElementById("dateB").value;
