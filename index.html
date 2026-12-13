@@ -125,17 +125,17 @@
   .dist-row .bar{height:12px; background:var(--hanji-deep); border-radius:6px; overflow:hidden}
   .dist-row .fill{height:100%; border-radius:6px}
   .dist-name{font-weight:600}
-  /* deep sections (shown in full after email) */
+  /* deep sections — all shown at once; only the final card is email-gated */
+  .final-card{max-width:680px; margin:0 auto}
+  .final-blur{filter:blur(7px); opacity:.55; user-select:none; pointer-events:none; margin-top:10px}
+  .final-blur p{margin-bottom:8px}
   .deep-content{margin-top:10px}
   .deep-teaser{font-style:italic}
   .hour-pillars{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:12px}
   /* email gate */
-  .email-gate{max-width:680px; margin:48px auto 0; text-align:center; padding:40px 34px}
-  .email-gate h4{font-family:var(--serif); font-size:26px; font-weight:900; margin-bottom:8px}
-  .email-gate h4 .kr{color:var(--jeok); font-size:17px; margin-left:8px}
-  .gate-includes{display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin:18px 0 6px}
-  .gate-includes span{font-size:12.5px; font-weight:600; background:var(--hanji-deep);
-    border:1px solid var(--line); border-radius:999px; padding:4px 12px}
+  .email-gate{margin-top:22px; text-align:center}
+  .email-gate h5{font-family:var(--serif); font-size:21px; font-weight:900; margin-bottom:8px}
+  .email-gate h5 .kr{color:var(--jeok); font-size:15px; margin-left:8px}
   .email-gate label{text-align:left}
   .email-row{display:flex; gap:10px}
   .email-row input{flex:1}
@@ -144,7 +144,7 @@
   .email-note{margin-top:16px; font-size:12.5px; color:var(--ink-soft)}
   .email-saved{text-align:center; color:var(--ink-soft); font-size:13.5px; margin-top:36px}
   .email-saved .btn-ghost{margin-left:10px}
-  @media (max-width:560px){ .email-row{flex-direction:column} .email-gate{padding:30px 20px} }
+  @media (max-width:560px){ .email-row{flex-direction:column} }
   /* notes / footer */
   .notes{margin-top:56px; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:28px}
   .notes h4{font-family:var(--serif); font-size:17px; margin-bottom:10px}
@@ -200,7 +200,7 @@
         <input type="date" id="dateA" min="1920-01-01" max="2026-12-31">
         <label for="timeA">Birth time (optional)</label>
         <input type="time" id="timeA">
-        <p class="time-note"><span class="tag">선택 · OPTIONAL</span> Used in the full four-pillar reading, shown after your email.</p>
+        <p class="time-note"><span class="tag">선택 · OPTIONAL</span> Used in the full four-pillar card in the reading below.</p>
       </div>
       <div class="heart" aria-hidden="true">合</div>
       <div class="person">
@@ -210,12 +210,12 @@
         <input type="date" id="dateB" min="1920-01-01" max="2026-12-31">
         <label for="timeB">Birth time (optional)</label>
         <input type="time" id="timeB">
-        <p class="time-note"><span class="tag">선택 · OPTIONAL</span> Used in the full four-pillar reading, shown after your email.</p>
+        <p class="time-note"><span class="tag">선택 · OPTIONAL</span> Used in the full four-pillar card in the reading below.</p>
       </div>
     </div>
     <div class="actions">
       <button class="btn-primary" id="readBtn" type="button">Read our compatibility · 궁합 보기</button>
-      <p class="time-note" style="margin-top:12px">See both three-pillar charts first — then leave your email to open the full reading, every card at once.</p>
+      <p class="time-note" style="margin-top:12px">Every card is shown at once — only the very last card, this year's fortune together, asks for your email.</p>
       <div class="form-error" id="formError"></div>
     </div>
   </section>
@@ -224,7 +224,7 @@
 
   <section class="notes">
     <h4>How this reading is calculated · 계산 안내</h4>
-    <p><b>Three pillars, honestly labelled.</b> Without a birth time there is no hour pillar (시주), so the three-pillar reading uses the year, month and day pillars only. It is a real reading, but a partial one — add both birth times and the full four-pillar section, shown after your email, completes the chart.</p>
+    <p><b>Three pillars, honestly labelled.</b> Without a birth time there is no hour pillar (시주), so the three-pillar reading uses the year, month and day pillars only. It is a real reading, but a partial one — add both birth times and the full four-pillar card completes the chart.</p>
     <p><b>Manseryeok basis.</b> Pillar calculation follows the Korean manseryeok (만세력) tradition, the same lunisolar and solar-term data published by KASI (Korea Astronomy and Space Science Institute). The year pillar turns at Ipchun (입춘, around 4 February), not on 1 January. The day pillar follows the unbroken 60-day sexagenary cycle. In this sample, month-pillar boundaries use fixed solar-term dates as an <b>approximation</b> — births within a day of a solar term may shift month pillar in the production engine.</p>
     <p><b>No score.</b> Obang does not invent a compatibility percentage. You get a stage — Strong match or Growing match — and the reasons behind it, card by card.</p>
     <p><b>For entertainment purposes only.</b> Saju is a cultural tradition, not a science, and this reading is not medical, financial or relationship advice. Your birth dates stay in your browser. In this sample your email is stored only in this browser (localStorage) and is not sent to or stored on a server; nothing is sent anywhere.</p>
@@ -235,7 +235,7 @@
   <div class="dancheong" aria-hidden="true"></div>
   <div class="inner">
     <div class="kr">오방 · Obang — Korean Saju, designed in Korea</div>
-    <p>Free sample reading · Leave your email to see the full reading · In this sample your email is stored only in this browser and is not sent to a server.</p>
+    <p>Free sample reading · Every card free, last card by email · In this sample your email is stored only in this browser and is not sent to a server.</p>
   </div>
 </footer>
 
@@ -472,7 +472,7 @@ function deepContent(id, r){
   var dmA = STEMS[a.day.stem], dmB = STEMS[b.day.stem];
   if (id === "four-pillar"){
     if (!r.timeA || !r.timeB)
-      return '<p>Enter both birth times above, then read again — the hour pillar needs them. Your email is remembered in this browser, so the full reading stays open.</p>';
+      return '<p>Enter both birth times above, then read again — the hour pillar needs them. Enter them and read again to complete the chart.</p>';
     var hA = hourPillar(a.day.stem, parseInt(r.timeA.split(":")[0], 10));
     var hB = hourPillar(b.day.stem, parseInt(r.timeB.split(":")[0], 10));
     var rel = branchRelation(hA.branch, hB.branch);
@@ -578,42 +578,42 @@ function renderResults(r, revealedArg){
 
   var revealed = (typeof revealedArg !== "undefined") ? revealedArg : !!getEmail();
 
-  var deepCards = DEEP_SECTIONS.map(function(s){
+  function deepCard(s){
     return '<article class="card deep-card" id="deep-' + s.id + '">' +
       '<h4>' + s.title + ' <span class="kr">' + s.kr + '</span></h4>' +
       '<p class="deep-teaser">' + s.teaser + '</p>' +
       '<div class="deep-content">' + deepContent(s.id, r) + '</div>' +
       '</article>';
-  }).join("");
+  }
+  var deepCards = DEEP_SECTIONS.slice(0, -1).map(deepCard).join("");
+  var lastSection = DEEP_SECTIONS[DEEP_SECTIONS.length - 1];
 
   var emailGate =
-    '<section class="card email-gate" id="emailGate">' +
-      '<div class="seal" style="margin:0 auto 18px" aria-hidden="true">合</div>' +
-      '<h4>See your full reading<span class="kr">전체 풀이 보기</span></h4>' +
-      '<p>Your three pillars are above. Leave your email and every remaining card opens at once — ' +
-      'the whole story of this pairing, nothing held back.</p>' +
-      '<div class="gate-includes">' +
-        '<span>Day master relation 일간 관계</span><span>Spouse palace 배우자궁</span>' +
-        '<span>Year &amp; month branches 년지·월지</span><span>Five elements 오행 분포</span>' +
-        '<span>Strengths &amp; friction 강점과 마찰</span><span>Four pillars 사주 전체</span>' +
-        '<span>Love timing 연애운 시기</span><span>Conflict patterns 갈등 패턴</span>' +
-        '<span>Yearly fortune 올해 운세</span>' +
+    '<article class="card deep-card final-card" id="emailGate">' +
+      '<h4>' + lastSection.title + ' <span class="kr">' + lastSection.kr + '</span></h4>' +
+      '<p class="deep-teaser">' + lastSection.teaser + '</p>' +
+      '<div class="final-blur" aria-hidden="true">' +
+        '<p>This year carries a pillar that lands differently on each of your charts, and the two of you feel it in different seasons.</p>' +
+        '<p>For you, the year asks for one thing; for your partner, quite another — and together there is a month to push and a month to protect.</p>' +
       '</div>' +
-      '<label for="emailInput">Email</label>' +
-      '<div class="email-row">' +
-        '<input type="email" id="emailInput" placeholder="you@example.com" autocomplete="email" inputmode="email">' +
-        '<button class="btn-primary" id="emailBtn" type="button">Show my full reading · 전체 보기</button>' +
+      '<div class="email-gate">' +
+        '<div class="seal" style="margin:0 auto 14px" aria-hidden="true">合</div>' +
+        '<h5>One last card<span class="kr">마지막 카드</span></h5>' +
+        '<p>Every other card is already yours. Leave your email to open this final one — ' +
+        'how this year lands on the two of you together.</p>' +
+        '<label for="emailInput">Email</label>' +
+        '<div class="email-row">' +
+          '<input type="email" id="emailInput" placeholder="you@example.com" autocomplete="email" inputmode="email">' +
+          '<button class="btn-primary" id="emailBtn" type="button">Open the last card · 마지막 카드 열기</button>' +
+        '</div>' +
+        '<div class="email-error" id="emailError" role="alert"></div>' +
+        '<p class="email-note">In this sample your email is stored only in this browser (localStorage) ' +
+        'and is not sent to or stored on a server. No account, no spam — it simply opens the last card.</p>' +
       '</div>' +
-      '<div class="email-error" id="emailError" role="alert"></div>' +
-      '<p class="email-note">In this sample your email is stored only in this browser (localStorage) ' +
-      'and is not sent to or stored on a server. No account, no spam — it simply opens the reading.</p>' +
-    '</section>';
+    '</article>';
 
-  var fullReading =
+  var reading =
     '<div id="fullReading">' +
-    '<p class="email-saved">전체 풀이가 열렸어요 · Your full reading is open. In this sample your email (' +
-      esc(getEmail()) + ') is stored only in this browser (localStorage) and is not sent to a server.' +
-      '<button class="btn-ghost" id="changeEmailBtn" type="button">Use a different email</button></p>' +
 
     '<h3 class="section-title">The relationship, card by card <span class="kr">궁합 풀이</span></h3>' +
     '<div class="grid grid-2">' +
@@ -644,6 +644,18 @@ function renderResults(r, revealedArg){
 
     '<h3 class="section-title">Go deeper <span class="kr">심화 풀이</span></h3>' +
     '<div class="grid grid-2">' + deepCards + '</div>' +
+
+    '<h3 class="section-title">The final card <span class="kr">마지막 카드</span></h3>' +
+    (revealed
+      ? '<article class="card deep-card final-card" id="deep-' + lastSection.id + '">' +
+          '<h4>' + lastSection.title + ' <span class="kr">' + lastSection.kr + '</span></h4>' +
+          '<p class="deep-teaser">' + lastSection.teaser + '</p>' +
+          '<div class="deep-content">' + deepContent(lastSection.id, r) + '</div>' +
+        '</article>' +
+        '<p class="email-saved">마지막 카드가 열렸어요 · The last card is open. In this sample your email (' +
+          esc(getEmail()) + ') is stored only in this browser (localStorage) and is not sent to a server.' +
+          '<button class="btn-ghost" id="changeEmailBtn" type="button">Use a different email</button></p>'
+      : emailGate) +
     '</div>';
 
   document.getElementById("results").innerHTML =
@@ -651,14 +663,14 @@ function renderResults(r, revealedArg){
       '<div class="stage">' + stage + '<span class="kr">' + stageKr + '</span></div>' +
       '<p>' + dmA.name + ' meets ' + dmB.name + '. ' +
       (revealed
-        ? 'Three pillars each, then the full reading card by card — everything is open below.'
-        : 'Your three pillars are below. Leave your email and the full reading opens — every card, all at once.') +
+        ? 'Three pillars each, then the whole reading card by card — every card is open below.'
+        : 'Three pillars each, then the whole reading card by card — only the very last card waits for your email.') +
       '</p></div>' +
 
     '<h3 class="section-title">Your three pillars <span class="kr">삼주</span></h3>' +
     '<div class="grid grid-2">' + personCard("You", "본인", a) + personCard("Your partner", "연인", b) + '</div>' +
 
-    (revealed ? fullReading : emailGate);
+    reading;
 
   document.getElementById("results").style.display = "block";
   bindEmailGate();
@@ -679,16 +691,16 @@ function bindEmailGate(){
       var err = document.getElementById("emailError");
       var value = input.value.trim();
       if (!isValidEmail(value)){
-        err.textContent = "Please enter a valid email address to see the full reading.";
+        err.textContent = "Please enter a valid email address to open the last card.";
         err.style.display = "block";
         input.focus();
         return;
       }
       try { localStorage.setItem(EMAIL_KEY, value); } catch(e){}
       renderResults(lastReading, true);
-      toast("전체 풀이가 열렸어요 · Your full reading is open.");
-      var full = document.getElementById("fullReading");
-      if (full) full.scrollIntoView({behavior:"smooth"});
+      toast("마지막 카드가 열렸어요 · The last card is open.");
+      var last = document.getElementById("deep-yearly");
+      if (last) last.scrollIntoView({behavior:"smooth"});
     };
     btn.addEventListener("click", submit);
     document.getElementById("emailInput").addEventListener("keydown", function(e){

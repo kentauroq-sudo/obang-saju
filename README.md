@@ -3,9 +3,10 @@
 **Obang — Korean Saju, designed in Korea.**
 
 A static sample website for English-speaking K-drama / K-pop fans: enter two
-birth dates, see both three-pillar (년주·월주·일주) charts and the match
-stage, then leave an email to open the full couple compatibility (궁합)
-reading — every section as cards in a completely Korean
+birth dates and see the full couple compatibility (궁합) reading at once —
+both three-pillar (년주·월주·일주) charts, the match stage, and every
+section as cards. Only the very last card (this year's fortune together)
+asks for an email to open in a completely Korean
 traditional design — hanji paper background, obangsaek (오방색) five colours,
 dancheong (단청) pattern bands, a red dojang (도장) seal, and myeongjo serif
 headings. No Chinese or Japanese motifs.
@@ -23,15 +24,12 @@ fallbacks if offline. Everything else is self-contained in the single file.
 
 ## What the reading shows (all as cards)
 
-Teaser, shown immediately after the two birth dates are submitted:
+Shown immediately after the two birth dates are submitted, all as cards:
 
 - Each person's three pillars — year, month, day — with hanja, hangul,
   element colours, animal, and the day master (일간) marked
 - A stage label — **Strong match** or **Growing match**. There is
   deliberately **no numeric compatibility score**.
-
-Then an email prompt. Entering a valid email reveals the full reading, all
-as cards:
 - Day master relation card (상생 generating / 상극 controlling / same element)
 - Spouse palace (배우자궁, day branch) harmony/clash card (육합·삼합·충)
 - Year branch and month branch relation cards
@@ -39,8 +37,10 @@ as cards:
 - Strengths and friction cards
 - Full four-pillar reading (사주 전체) using both birth times — if the times
   are missing, the card says to enter them and read again
-- Love timing (연애운 시기), conflict patterns (갈등 패턴), and this year's
-  fortune together (올해 운세) cards
+- Love timing (연애운 시기) and conflict patterns (갈등 패턴) cards
+
+The very last card — this year's fortune together (올해 운세) — is shown
+blurred with an email prompt; entering a valid email reveals it.
 
 Birth time fields are optional; they are only used by the full four-pillar
 section.
@@ -63,15 +63,17 @@ section.
 
 ## Email-gate model
 
-- No accounts and no per-section gating: the teaser (both three-pillar
-  charts + stage label) is shown first, then one email prompt.
-- A valid email reveals **all** remaining sections at once — day master
-  relation, spouse palace, year/month branches, five-element distribution,
-  strengths/friction, and the four deeper sections (four pillars, love
-  timing, conflict patterns, yearly fortune).
+- No accounts and no credits: **every card is free and shown at once**
+  after the two birth dates are submitted — three pillars, stage label,
+  day master relation, spouse palace, year/month branches, five-element
+  distribution, strengths/friction, and the deeper sections (four pillars,
+  love timing, conflict patterns).
+- Only the **very last card** — this year's fortune together (올해 운세) —
+  is gated: it is shown blurred with an email prompt, and a valid email
+  reveals it.
 - An invalid email shows an inline error and reveals nothing.
 - The email is stored only in `localStorage` (`obang_email`) in this sample,
-  so returning visitors see the full reading straight away; a "Use a
+  so returning visitors see the last card straight away; a "Use a
   different email" button clears it and brings the prompt back.
 - The page states plainly that the email is not sent to or stored on a
   server in this sample.
@@ -99,7 +101,7 @@ section.
    DST-period, and near-midnight births, checked against an independent
    manseryeok before launch.
 5. **Demand validation first**: the email gate is the demand test — measure
-   teaser → email conversion in K-fan communities against a pre-set stop
+   reading → last-card email conversion in K-fan communities against a pre-set stop
    criterion before building accounts or an app. Name availability (domain, SNS handles, Etsy shop name, trademark)
    is not yet confirmed for "Obang".
 6. English copy review by a native speaker; fixed glossary for saju terms.
