@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Obang — Korean Saju Couple Compatibility</title>
+<meta name="description" content="Obang: Korean Saju, designed in Korea. A free three-pillar couple compatibility reading in the colours of obangsaek.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --hanji:#f5efe0; --hanji-deep:#efe4cb; --ink:#22252a; --ink-soft:#4a4d52;
+    --cheong:#2e6b8a;   /* 청 · east · wood  */
+    --jeok:#c0392b;     /* 적 · south · fire */
+    --hwang:#d9a441;    /* 황 · centre · earth */
+    --baek:#e8e0cc;     /* 백 · west · metal */
+    --heuk:#22252a;     /* 흑 · north · water */
+    --wood:#3d7a52; --fire:#c0392b; --earth:#d9a441; --metal:#8a8f98; --water:#2e6b8a;
+    --card:#fbf7ec; --line:#d8cba6;
+    --serif:"Noto Serif KR", "Nanum Myeongjo", Georgia, serif;
+    --sans:"Inter", -apple-system, "Segoe UI", sans-serif;
+  }
+  *{box-sizing:border-box; margin:0; padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--sans); color:var(--ink); line-height:1.65;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0.55 0 0 0 0 0.47 0 0 0 0 0.32 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E"),
+      linear-gradient(180deg, var(--hanji) 0%, var(--hanji-deep) 100%);
+    min-height:100vh;
+  }
+  /* ---------- dancheong band ---------- */
+  .dancheong{height:26px; background-repeat:repeat-x; background-size:52px 26px;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='26' viewBox='0 0 52 26'%3E%3Crect width='52' height='26' fill='%2322252a'/%3E%3Ccircle cx='13' cy='13' r='9' fill='none' stroke='%23c0392b' stroke-width='3'/%3E%3Ccircle cx='13' cy='13' r='3.5' fill='%23d9a441'/%3E%3Ccircle cx='39' cy='13' r='9' fill='none' stroke='%232e6b8a' stroke-width='3'/%3E%3Ccircle cx='39' cy='13' r='3.5' fill='%23f5efe0'/%3E%3Cpath d='M0 2h52M0 24h52' stroke='%233d7a52' stroke-width='2'/%3E%3C/svg%3E");}
+  .obang-stripe{display:flex; height:8px}
+  .obang-stripe span{flex:1}
+  .obang-stripe .s-cheong{background:var(--cheong)} .obang-stripe .s-jeok{background:var(--jeok)}
+  .obang-stripe .s-hwang{background:var(--hwang)} .obang-stripe .s-baek{background:var(--baek)}
+  .obang-stripe .s-heuk{background:var(--heuk)}
+  /* ---------- header ---------- */
+  header{position:sticky; top:0; z-index:40; background:rgba(245,239,224,.94); backdrop-filter:blur(6px); border-bottom:1px solid var(--line)}
+  .header-inner{max-width:1080px; margin:0 auto; padding:14px 20px; display:flex; align-items:center; gap:16px; flex-wrap:wrap}
+  .brand{display:flex; align-items:center; gap:14px; margin-right:auto}
+  .seal{width:46px; height:46px; background:var(--jeok); color:#fdf6e9; border-radius:6px; display:flex;
+    align-items:center; justify-content:center; font-family:var(--serif); font-weight:900; font-size:17px;
+    writing-mode:vertical-rl; letter-spacing:2px; box-shadow:inset 0 0 0 2px rgba(253,246,233,.55); transform:rotate(-2deg)}
+  .brand h1{font-family:var(--serif); font-size:26px; font-weight:900; letter-spacing:.5px}
+  .brand h1 .kr{color:var(--jeok)}
+  .brand p{font-size:12px; color:var(--ink-soft); letter-spacing:2.5px; text-transform:uppercase}
+  .credit-box{display:flex; align-items:center; gap:12px}
+  .credit-balance{font-size:14px; font-weight:600; background:var(--card); border:1px solid var(--line);
+    border-radius:999px; padding:7px 16px}
+  .credit-balance b{color:var(--jeok); font-size:16px}
+  button{font-family:var(--sans); cursor:pointer; border:none; border-radius:8px; font-weight:600; transition:transform .15s, box-shadow .15s}
+  button:hover{transform:translateY(-1px)}
+  .btn-buy{background:var(--ink); color:var(--hanji); padding:10px 18px; font-size:14px}
+  .btn-primary{background:var(--jeok); color:#fdf6e9; padding:15px 34px; font-size:16px; letter-spacing:.5px;
+    box-shadow:0 4px 14px rgba(192,57,43,.3)}
+  .btn-ghost{background:transparent; color:var(--ink-soft); border:1px solid var(--line); padding:9px 16px; font-size:13px}
+  /* ---------- layout ---------- */
+  main{max-width:1080px; margin:0 auto; padding:0 20px 70px}
+  .hero{text-align:center; padding:64px 10px 40px}
+  .hero .kicker{letter-spacing:4px; font-size:12px; text-transform:uppercase; color:var(--cheong); font-weight:700}
+  .hero h2{font-family:var(--serif); font-size:clamp(32px,5.4vw,52px); font-weight:900; line-height:1.25; margin:16px 0}
+  .hero h2 .accent{color:var(--jeok)}
+  .hero p{max-width:620px; margin:0 auto; color:var(--ink-soft); font-size:16px}
+  .hero .kr-line{font-family:var(--serif); margin-top:18px; font-size:18px; color:var(--ink)}
+  /* ---------- input panel ---------- */
+  .panel{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:34px;
+    box-shadow:0 10px 30px rgba(34,37,42,.07); position:relative}
+  .panel::before{content:""; position:absolute; inset:8px; border:1px solid var(--line); border-radius:10px; pointer-events:none}
+  .inputs{display:grid; grid-template-columns:1fr auto 1fr; gap:22px; align-items:start; position:relative}
+  .person h3{font-family:var(--serif); font-size:20px; margin-bottom:4px}
+  .person h3 .kr{color:var(--cheong); font-size:15px; margin-left:6px}
+  .person .hint{font-size:13px; color:var(--ink-soft); margin-bottom:14px}
+  label{display:block; font-size:12px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:var(--ink-soft); margin:14px 0 6px}
+  input[type="date"], input[type="time"], input[type="text"]{width:100%; padding:12px 14px; font-size:16px; font-family:var(--sans);
+    border:1px solid var(--line); border-radius:8px; background:#fffdf6; color:var(--ink)}
+  input:focus{outline:2px solid var(--hwang); outline-offset:1px}
+  .time-note{font-size:12px; color:var(--ink-soft); margin-top:6px}
+  .time-note .tag{background:var(--hwang); color:#3a2c07; font-weight:700; border-radius:4px; padding:1px 6px; font-size:11px}
+  .heart{align-self:center; font-family:var(--serif); font-size:30px; color:var(--jeok);
+    width:58px; height:58px; border:2px solid var(--jeok); border-radius:50%;
+    display:flex; align-items:center; justify-content:center; background:#fdf6e9}
+  .actions{text-align:center; margin-top:30px; position:relative}
+  .form-error{display:none; margin-top:16px; color:var(--jeok); font-weight:600; font-size:14px}
+  /* ---------- results ---------- */
+  #results{display:none; margin-top:56px}
+  .results-head{text-align:center; margin-bottom:34px}
+  .results-head .stage{display:inline-block; font-family:var(--serif); font-size:clamp(24px,4vw,36px); font-weight:900;
+    padding:10px 34px; border:2px solid var(--ink); border-radius:999px; background:var(--card); position:relative}
+  .results-head .stage .kr{color:var(--jeok); margin-left:10px}
+  .results-head p{color:var(--ink-soft); margin-top:14px; max-width:640px; margin-left:auto; margin-right:auto}
+  .section-title{font-family:var(--serif); font-size:24px; font-weight:900; margin:44px 0 18px; display:flex; align-items:center; gap:14px}
+  .section-title::after{content:""; flex:1; height:1px; background:var(--line)}
+  .section-title .kr{color:var(--cheong); font-size:16px}
+  .grid{display:grid; gap:18px}
+  .grid-2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+  .grid-3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:24px;
+    box-shadow:0 6px 18px rgba(34,37,42,.05); position:relative; overflow:hidden}
+  .card::before{content:""; position:absolute; top:0; left:0; right:0; height:5px; background:var(--accent,var(--hwang))}
+  .card h4{font-family:var(--serif); font-size:18px; margin-bottom:6px}
+  .card h4 .kr{color:var(--ink-soft); font-size:14px; margin-left:6px}
+  .card p{font-size:14.5px; color:var(--ink-soft)}
+  .card p + p{margin-top:8px}
+  .card .verdict{display:inline-block; font-size:12px; font-weight:700; letter-spacing:1px; text-transform:uppercase;
+    padding:3px 10px; border-radius:999px; margin-bottom:10px; background:var(--hanji-deep); color:var(--ink)}
+  .verdict.good{background:#dcead9; color:#2c5a3c} .verdict.watch{background:#f6e3c8; color:#7a5510}
+  .verdict.hard{background:#f3d5cf; color:#8c2b1e}
+  /* pillar cards */
+  .person-card{padding:28px}
+  .person-card h4{font-size:21px; margin-bottom:16px}
+  .pillars{display:grid; grid-template-columns:repeat(3,1fr); gap:12px}
+  .pillar{text-align:center; border:1px solid var(--line); border-radius:12px; padding:16px 6px 12px; background:#fffdf6; position:relative}
+  .pillar .p-label{font-size:11px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--ink-soft)}
+  .pillar .p-kr{font-family:var(--serif); font-size:13px; color:var(--cheong)}
+  .pillar .hanja{font-family:var(--serif); font-size:40px; font-weight:900; line-height:1.15; margin:6px 0 2px}
+  .pillar .hangul{font-family:var(--serif); font-size:16px; font-weight:600}
+  .pillar .meta{font-size:12px; color:var(--ink-soft); margin-top:4px}
+  .pillar .dot{display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:4px; vertical-align:-1px}
+  .pillar.is-day{border:2px solid var(--jeok)}
+  .pillar .day-mark{position:absolute; top:-11px; right:8px; background:var(--jeok); color:#fdf6e9;
+    font-size:11px; font-weight:700; padding:2px 9px; border-radius:999px; letter-spacing:1px}
+  .day-master-line{margin-top:16px; font-size:14.5px}
+  .day-master-line b{font-family:var(--serif)}
+  /* element distribution */
+  .dist-row{display:grid; grid-template-columns:96px 1fr 28px; align-items:center; gap:10px; margin:7px 0; font-size:13px}
+  .dist-row .bar{height:12px; background:var(--hanji-deep); border-radius:6px; overflow:hidden}
+  .dist-row .fill{height:100%; border-radius:6px}
+  .dist-name{font-weight:600}
+  /* deep / locked */
+  .deep-card{min-height:190px; display:flex; flex-direction:column}
+  .deep-card .lock{font-family:var(--serif); font-size:26px; color:var(--hwang)}
+  .deep-card .price{margin-top:auto; padding-top:16px; display:flex; align-items:center; justify-content:space-between; gap:10px}
+  .price .cost{font-weight:700; font-size:14px}
+  .price .cost b{color:var(--jeok)}
+  .btn-unlock{background:var(--ink); color:var(--hanji); padding:10px 18px; font-size:14px}
+  .deep-content{display:none; margin-top:10px}
+  .deep-card.unlocked .deep-content{display:block}
+  .deep-card.unlocked .lock, .deep-card.unlocked .price{display:none}
+  .hour-pillars{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:12px}
+  /* notes / footer */
+  .notes{margin-top:56px; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:28px}
+  .notes h4{font-family:var(--serif); font-size:17px; margin-bottom:10px}
+  .notes p{font-size:13.5px; color:var(--ink-soft); margin-bottom:8px}
+  footer{margin-top:60px}
+  footer .inner{max-width:1080px; margin:0 auto; padding:34px 20px 44px; text-align:center; color:var(--ink-soft); font-size:13px}
+  footer .kr{font-family:var(--serif); font-size:16px; color:var(--ink); margin-bottom:8px}
+  /* modal */
+  .modal-backdrop{display:none; position:fixed; inset:0; background:rgba(34,37,42,.55); z-index:60;
+    align-items:center; justify-content:center; padding:20px}
+  .modal-backdrop.open{display:flex}
+  .modal{background:var(--hanji); border-radius:16px; max-width:560px; width:100%; padding:36px; position:relative;
+    box-shadow:0 24px 60px rgba(0,0,0,.3); max-height:90vh; overflow:auto}
+  .modal h3{font-family:var(--serif); font-size:24px; font-weight:900; margin-bottom:6px}
+  .modal .sub{color:var(--ink-soft); font-size:14px; margin-bottom:22px}
+  .modal .close{position:absolute; top:14px; right:16px; background:none; font-size:22px; color:var(--ink-soft)}
+  .packs{display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:14px}
+  .pack{border:1px solid var(--line); border-radius:12px; padding:20px 14px; text-align:center; background:var(--card)}
+  .pack.popular{border:2px solid var(--jeok)}
+  .pack .credits{font-family:var(--serif); font-size:28px; font-weight:900}
+  .pack .credits small{font-size:13px; color:var(--ink-soft)}
+  .pack .usd{font-size:18px; font-weight:700; margin:4px 0 12px}
+  .pack button{width:100%; padding:10px; background:var(--jeok); color:#fdf6e9; font-size:14px}
+  .modal .sample-note{margin-top:20px; font-size:13px; color:var(--ink-soft); background:var(--hanji-deep);
+    border-radius:8px; padding:12px 14px}
+  .toast{position:fixed; bottom:26px; left:50%; transform:translateX(-50%) translateY(80px); background:var(--ink);
+    color:var(--hanji); padding:13px 24px; border-radius:999px; font-size:14px; font-weight:600; z-index:70;
+    transition:transform .3s; box-shadow:0 10px 30px rgba(0,0,0,.25); max-width:92vw; text-align:center}
+  .toast.show{transform:translateX(-50%) translateY(0)}
+  @media (max-width:720px){
+    .inputs{grid-template-columns:1fr}
+    .heart{margin:0 auto}
+    .panel{padding:24px 18px}
+    .pillar .hanja{font-size:32px}
+    .brand p{display:none}
+  }
+</style>
+</head>
+<body>
+<div class="dancheong" aria-hidden="true"></div>
+<div class="obang-stripe" aria-hidden="true">
+  <span class="s-cheong"></span><span class="s-jeok"></span><span class="s-hwang"></span><span class="s-baek"></span><span class="s-heuk"></span>
+</div>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="seal" aria-hidden="true">오방</div>
+      <div>
+        <h1>Obang <span class="kr">오방</span></h1>
+        <p>Korean Saju · Designed in Korea</p>
+      </div>
+    </div>
+    <div class="credit-box">
+      <span class="credit-balance">Credits <b id="creditCount">3</b></span>
+      <button class="btn-buy" id="buyBtn" type="button">Buy credits</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="kicker">궁합 · Gunghap · Couple Compatibility</div>
+    <h2>Like a K-drama first meeting,<br>your charts already <span class="accent">know each other</span>.</h2>
+    <p>Enter two birth dates. Obang reads your three pillars — year, month and day — the way Korean fortune houses have for centuries, and shows where your five elements feed each other, and where they spark.</p>
+    <div class="kr-line">인연은 우연이 아니라, 기운의 만남입니다.</div>
+  </section>
+
+  <section class="panel" aria-label="Birth dates">
+    <div class="inputs">
+      <div class="person">
+        <h3>You <span class="kr">본인</span></h3>
+        <p class="hint">Your birth date is enough for the free reading.</p>
+        <label for="dateA">Birth date</label>
+        <input type="date" id="dateA" min="1920-01-01" max="2026-12-31">
+        <label for="timeA">Birth time (optional)</label>
+        <input type="time" id="timeA">
+        <p class="time-note"><span class="tag">CREDIT</span> Used only in the full four-pillar reading.</p>
+      </div>
+      <div class="heart" aria-hidden="true">合</div>
+      <div class="person">
+        <h3>Your partner <span class="kr">연인</span></h3>
+        <p class="hint">The one you keep thinking about.</p>
+        <label for="dateB">Birth date</label>
+        <input type="date" id="dateB" min="1920-01-01" max="2026-12-31">
+        <label for="timeB">Birth time (optional)</label>
+        <input type="time" id="timeB">
+        <p class="time-note"><span class="tag">CREDIT</span> Used only in the full four-pillar reading.</p>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn-primary" id="readBtn" type="button">Read our compatibility · 궁합 보기</button>
+      <div class="form-error" id="formError"></div>
+    </div>
+  </section>
+
+  <section id="results" aria-live="polite"></section>
+
+  <section class="notes">
+    <h4>How this reading is calculated · 계산 안내</h4>
+    <p><b>Three pillars, honestly labelled.</b> Without a birth time there is no hour pillar (시주), so this free reading uses the year, month and day pillars only. It is a real reading, but a partial one — the full four-pillar reading is available with credits above.</p>
+    <p><b>Manseryeok basis.</b> Pillar calculation follows the Korean manseryeok (만세력) tradition, the same lunisolar and solar-term data published by KASI (Korea Astronomy and Space Science Institute). The year pillar turns at Ipchun (입춘, around 4 February), not on 1 January. The day pillar follows the unbroken 60-day sexagenary cycle. In this sample, month-pillar boundaries use fixed solar-term dates as an <b>approximation</b> — births within a day of a solar term may shift month pillar in the production engine.</p>
+    <p><b>No score.</b> Obang does not invent a compatibility percentage. You get a stage — Strong match or Growing match — and the reasons behind it, card by card.</p>
+    <p><b>For entertainment purposes only.</b> Saju is a cultural tradition, not a science, and this reading is not medical, financial or relationship advice. Your birth dates stay in your browser; nothing is sent anywhere in this sample.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="dancheong" aria-hidden="true"></div>
+  <div class="inner">
+    <div class="kr">오방 · Obang — Korean Saju, designed in Korea</div>
+    <p>Free sample reading · Credits unlock deeper sections · Payment is not connected yet in this sample.</p>
+    <p style="margin-top:10px"><button class="btn-ghost" id="resetBtn" type="button">Reset demo credits</button></p>
+  </div>
+</footer>
+
+<div class="modal-backdrop" id="pricingModal" role="dialog" aria-modal="true" aria-labelledby="pricingTitle">
+  <div class="modal">
+    <button class="close" id="modalClose" type="button" aria-label="Close">×</button>
+    <h3 id="pricingTitle">Credits <span style="color:var(--jeok)">크레딧</span></h3>
+    <p class="sub" id="pricingSub">Credits unlock the deeper readings — four pillars, love timing, conflict patterns and your yearly fortune.</p>
+    <div class="packs">
+      <div class="pack">
+        <div class="credits">10 <small>credits</small></div>
+        <div class="usd">$4.99</div>
+        <button type="button" data-pack="10">Choose</button>
+      </div>
+      <div class="pack popular">
+        <div class="credits">25 <small>credits</small></div>
+        <div class="usd">$9.99</div>
+        <button type="button" data-pack="25">Choose</button>
+      </div>
+      <div class="pack">
+        <div class="credits">60 <small>credits</small></div>
+        <div class="usd">$19.99</div>
+        <button type="button" data-pack="60">Choose</button>
+      </div>
+    </div>
+    <p class="sample-note">Sample build: payment is not connected yet, so choosing a pack adds demo credits to this browser only. No card is charged.</p>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+/* ================= manseryeok core (sample engine) ================= */
+var STEMS = [
+  {hanja:"甲", hangul:"갑", element:"wood",  yin:false, name:"Yang Wood"},
+  {hanja:"乙", hangul:"을", element:"wood",  yin:true,  name:"Yin Wood"},
+  {hanja:"丙", hangul:"병", element:"fire",  yin:false, name:"Yang Fire"},
+  {hanja:"丁", hangul:"정", element:"fire",  yin:true,  name:"Yin Fire"},
+  {hanja:"戊", hangul:"무", element:"earth", yin:false, name:"Yang Earth"},
+  {hanja:"己", hangul:"기", element:"earth", yin:true,  name:"Yin Earth"},
+  {hanja:"庚", hangul:"경", element:"metal", yin:false, name:"Yang Metal"},
+  {hanja:"辛", hangul:"신", element:"metal", yin:true,  name:"Yin Metal"},
+  {hanja:"壬", hangul:"임", element:"water", yin:false, name:"Yang Water"},
+  {hanja:"癸", hangul:"계", element:"water", yin:true,  name:"Yin Water"}
+];
+var BRANCHES = [
+  {hanja:"子", hangul:"자", element:"water", animal:"Rat"},
+  {hanja:"丑", hangul:"축", element:"earth", animal:"Ox"},
+  {hanja:"寅", hangul:"인", element:"wood",  animal:"Tiger"},
+  {hanja:"卯", hangul:"묘", element:"wood",  animal:"Rabbit"},
+  {hanja:"辰", hangul:"진", element:"earth", animal:"Dragon"},
+  {hanja:"巳", hangul:"사", element:"fire",  animal:"Snake"},
+  {hanja:"午", hangul:"오", element:"fire",  animal:"Horse"},
+  {hanja:"未", hangul:"미", element:"earth", animal:"Goat"},
+  {hanja:"申", hangul:"신", element:"metal", animal:"Monkey"},
+  {hanja:"酉", hangul:"유", element:"metal", animal:"Rooster"},
+  {hanja:"戌", hangul:"술", element:"earth", animal:"Dog"},
+  {hanja:"亥", hangul:"해", element:"water", animal:"Pig"}
+];
+var ELEMENTS = {
+  wood:  {kr:"목", hanja:"木", label:"Wood",  color:"#3d7a52", image:"a pine on a Korean mountain ridge — growth, direction, reaching for light"},
+  fire:  {kr:"화", hanja:"火", label:"Fire",  color:"#c0392b", image:"a lantern lit at a night market — warmth, expression, being seen"},
+  earth: {kr:"토", hanja:"土", label:"Earth", color:"#d9a441", image:"the courtyard of a hanok — steadiness, trust, a place to land"},
+  metal: {kr:"금", hanja:"金", label:"Metal", color:"#8a8f98", image:"a temple bell at dawn — clarity, standards, a clean cut"},
+  water: {kr:"수", hanja:"水", label:"Water", color:"#2e6b8a", image:"the Han River at night — depth, intuition, quiet movement"}
+};
+var GENERATES = {wood:"fire", fire:"earth", earth:"metal", metal:"water", water:"wood"};
+var CONTROLS  = {wood:"earth", earth:"water", water:"fire", fire:"metal", metal:"wood"};
+
+/* Day pillar: unbroken 60-day cycle, anchored 2000-01-01 = 무오일 (戊午, index 54). */
+var DAY_ANCHOR_UTC = Date.UTC(2000, 0, 1);
+var DAY_ANCHOR_INDEX = 54; /* 54 % 10 = 4 (무), 54 % 12 = 6 (오) */
+
+function mod(n, m){ return ((n % m) + m) % m; }
+
+function dayPillar(y, m, d){
+  var days = Math.round((Date.UTC(y, m - 1, d) - DAY_ANCHOR_UTC) / 86400000);
+  var idx = mod(DAY_ANCHOR_INDEX + days, 60);
+  return {stem: idx % 10, branch: idx % 12};
+}
+
+/* Saju year turns at Ipchun (입춘), approx. 4 February. */
+function sajuYear(y, m, d){
+  if (m < 2 || (m === 2 && d < 4)) return y - 1;
+  return y;
+}
+function yearPillar(y, m, d){
+  var sy = sajuYear(y, m, d);
+  return {stem: mod(sy - 4, 10), branch: mod(sy - 4, 12), sajuYear: sy};
+}
+
+/* Month pillar: solar-term boundaries approximated by fixed dates (labelled in UI). */
+var SOLAR_TERMS = [ /* [month, day, branchIndex] term start */
+  [1, 6, 1],   /* 소한 → 축월 */
+  [2, 4, 2],   /* 입춘 → 인월 */
+  [3, 6, 3],   /* 경칩 → 묘월 */
+  [4, 5, 4],   /* 청명 → 진월 */
+  [5, 6, 5],   /* 입하 → 사월 */
+  [6, 6, 6],   /* 망종 → 오월 */
+  [7, 7, 7],   /* 소서 → 미월 */
+  [8, 8, 8],   /* 입추 → 신월 */
+  [9, 8, 9],   /* 백로 → 유월 */
+  [10, 8, 10], /* 한로 → 술월 */
+  [11, 7, 11], /* 입동 → 해월 */
+  [12, 7, 0]   /* 대설 → 자월 */
+];
+function monthPillar(y, m, d){
+  var branch = 1; /* 축월 before 소한 */
+  for (var i = 0; i < SOLAR_TERMS.length; i++){
+    var t = SOLAR_TERMS[i];
+    if (m > t[0] || (m === t[0] && d >= t[1])) branch = t[2];
+  }
+  var yp = yearPillar(y, m, d);
+  var inMonthStem = mod((yp.stem % 5) * 2 + 2, 10); /* 갑기년 병인월 … */
+  var offset = mod(branch - 2, 12);                  /* months since 인월 */
+  return {stem: mod(inMonthStem + offset, 10), branch: branch};
+}
+
+function hourPillar(dayStem, hour){
+  var branch = mod(Math.floor((hour + 1) / 2), 12); /* 23–01 자시 … */
+  var jaStem = mod((dayStem % 5) * 2, 10);          /* 갑기일 갑자시 … */
+  return {stem: mod(jaStem + branch, 10), branch: branch};
+}
+
+function computePillars(dateStr){
+  var parts = dateStr.split("-").map(Number);
+  var y = parts[0], m = parts[1], d = parts[2];
+  return {
+    year: yearPillar(y, m, d),
+    month: monthPillar(y, m, d),
+    day: dayPillar(y, m, d)
+  };
+}
+
+function pillarText(p){
+  return {
+    hanja: STEMS[p.stem].hanja + BRANCHES[p.branch].hanja,
+    hangul: STEMS[p.stem].hangul + BRANCHES[p.branch].hangul
+  };
+}
+
+function elementCounts(pillars){
+  var counts = {wood:0, fire:0, earth:0, metal:0, water:0};
+  ["year","month","day"].forEach(function(k){
+    counts[STEMS[pillars[k].stem].element]++;
+    counts[BRANCHES[pillars[k].branch].element]++;
+  });
+  return counts;
+}
+
+/* Branch relations: 육합, 삼합, 충 */
+var YUKHAP = [[0,1],[2,11],[3,10],[4,9],[5,8],[6,7]];
+var SAMHAP = [[8,0,4],[11,3,7],[2,6,10],[5,9,1]];
+function branchRelation(a, b){
+  if (a === b) return {kind:"same", verdict:"good",
+    text:"the same branch — a shared rhythm, like two people who keep the same hours without trying"};
+  for (var i = 0; i < YUKHAP.length; i++){
+    var p = YUKHAP[i];
+    if ((p[0] === a && p[1] === b) || (p[0] === b && p[1] === a))
+      return {kind:"yukhap", verdict:"good",
+        text:"a six-harmony pairing (육합) — in the old books, the quietest and steadiest kind of bond"};
+  }
+  for (var j = 0; j < SAMHAP.length; j++){
+    if (SAMHAP[j].indexOf(a) >= 0 && SAMHAP[j].indexOf(b) >= 0)
+      return {kind:"samhap", verdict:"good",
+        text:"two corners of a three-harmony frame (삼합) — together you pull in the same direction"};
+  }
+  if (mod(a - b, 12) === 6)
+    return {kind:"chung", verdict:"hard",
+      text:"a direct clash (충) — strong attraction, strong opinions; this pairing moves fast and argues honestly"};
+  return {kind:"neutral", verdict:"watch",
+    text:"no classic harmony or clash — a neutral pairing that takes its colour from the rest of the chart"};
+}
+
+function elementRelation(a, b){
+  if (a === b) return {kind:"same", verdict:"good"};
+  if (GENERATES[a] === b) return {kind:"a-feeds-b", verdict:"good"};
+  if (GENERATES[b] === a) return {kind:"b-feeds-a", verdict:"good"};
+  if (CONTROLS[a] === b) return {kind:"a-controls-b", verdict:"watch"};
+  return {kind:"b-controls-a", verdict:"watch"};
+}
+
+/* ================= credits ================= */
+var CREDIT_KEY = "obang_credits", UNLOCK_KEY = "obang_unlocked";
+function getCredits(){
+  var v = localStorage.getItem(CREDIT_KEY);
+  if (v === null){ localStorage.setItem(CREDIT_KEY, "3"); return 3; }
+  return parseInt(v, 10) || 0;
+}
+function setCredits(n){
+  localStorage.setItem(CREDIT_KEY, String(n));
+  document.getElementById("creditCount").textContent = n;
+}
+function getUnlocked(){
+  try { return JSON.parse(localStorage.getItem(UNLOCK_KEY) || "[]"); }
+  catch(e){ return []; }
+}
+function markUnlocked(id){
+  var u = getUnlocked();
+  if (u.indexOf(id) < 0){ u.push(id); localStorage.setItem(UNLOCK_KEY, JSON.stringify(u)); }
+}
+
+/* ================= rendering ================= */
+var lastReading = null;
+
+function esc(s){ return String(s).replace(/[&<>"]/g, function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+
+function pillarCard(label, kr, p, isDay){
+  var stem = STEMS[p.stem], branch = BRANCHES[p.branch], t = pillarText(p);
+  return '<div class="pillar' + (isDay ? " is-day" : "") + '">' +
+    (isDay ? '<span class="day-mark">일간 DAY MASTER</span>' : "") +
+    '<div class="p-label">' + label + '</div><div class="p-kr">' + kr + '</div>' +
+    '<div class="hanja">' + t.hanja + '</div>' +
+    '<div class="hangul">' + t.hangul + '</div>' +
+    '<div class="meta"><span class="dot" style="background:' + ELEMENTS[stem.element].color + '"></span>' +
+      stem.name + '<br><span class="dot" style="background:' + ELEMENTS[branch.element].color + '"></span>' +
+      branch.animal + ' · ' + ELEMENTS[branch.element].label + '</div></div>';
+}
+
+function personCard(title, kr, pillars){
+  var dm = STEMS[pillars.day.stem];
+  return '<article class="card person-card" style="--accent:' + ELEMENTS[dm.element].color + '">' +
+    '<h4>' + title + ' <span class="kr">' + kr + '</span></h4>' +
+    '<div class="pillars">' +
+      pillarCard("Year", "년주", pillars.year, false) +
+      pillarCard("Month", "월주", pillars.month, false) +
+      pillarCard("Day", "일주", pillars.day, true) +
+    '</div>' +
+    '<p class="day-master-line">Day master <b>' + dm.hanja + ' ' + dm.hangul + ' · ' + dm.name + '</b> — ' +
+      ELEMENTS[dm.element].image + '.</p></article>';
+}
+
+function distCard(title, kr, counts){
+  var rows = Object.keys(ELEMENTS).map(function(el){
+    var n = counts[el], e = ELEMENTS[el];
+    return '<div class="dist-row"><span class="dist-name">' + e.hanja + ' ' + e.label +
+      ' <span style="color:var(--ink-soft)">' + e.kr + '</span></span>' +
+      '<span class="bar"><span class="fill" style="display:block;width:' + (n / 6 * 100) +
+      '%;background:' + e.color + '"></span></span><span>' + n + '</span></div>';
+  }).join("");
+  var missing = Object.keys(counts).filter(function(el){ return counts[el] === 0; });
+  var note = missing.length
+    ? "Missing " + missing.map(function(el){ return ELEMENTS[el].label; }).join(", ") +
+      " in these six characters — a partner who carries it often feels like the missing piece."
+    : "All five elements appear in these six characters — a self-contained chart that asks less of a partner.";
+  return '<article class="card"><h4>' + title + ' <span class="kr">' + kr + '</span></h4>' + rows +
+    '<p style="margin-top:10px">' + note + '</p></article>';
+}
+
+function relationCard(title, kr, verdict, verdictLabel, bodyHtml, accent){
+  return '<article class="card" style="--accent:' + (accent || "var(--hwang)") + '">' +
+    '<span class="verdict ' + verdict + '">' + verdictLabel + '</span>' +
+    '<h4>' + title + ' <span class="kr">' + kr + '</span></h4>' + bodyHtml + '</article>';
+}
+
+var DEEP_SECTIONS = [
+  {id:"four-pillar", cost:5, title:"Full four-pillar reading", kr:"사주 전체",
+   teaser:"Add both birth times and read the hour pillar (시주) — late-life direction, children, and the part of the chart the free reading cannot see."},
+  {id:"love-timing", cost:5, title:"Love timing", kr:"연애운 시기",
+   teaser:"Which years stir your spouse palace, and when this pairing is traditionally said to deepen, marry, or need patience."},
+  {id:"conflict", cost:3, title:"Conflict patterns", kr:"갈등 패턴",
+   teaser:"Where your elements press on each other, how arguments between you usually start, and the sentence that ends them."},
+  {id:"yearly", cost:5, title:"This year's fortune together", kr:"올해 운세",
+   teaser:"How the current year's pillar lands on both charts — what to push, what to protect, month by month in outline."}
+];
+
+function deepContent(id, r){
+  var a = r.a, b = r.b;
+  var dmA = STEMS[a.day.stem], dmB = STEMS[b.day.stem];
+  if (id === "four-pillar"){
+    if (!r.timeA || !r.timeB)
+      return '<p>Enter both birth times above, then read again — the hour pillar needs them.</p>';
+    var hA = hourPillar(a.day.stem, parseInt(r.timeA.split(":")[0], 10));
+    var hB = hourPillar(b.day.stem, parseInt(r.timeB.split(":")[0], 10));
+    var rel = branchRelation(hA.branch, hB.branch);
+    return '<p>Your hour pillars complete the four pillars (사주). The hour branch is read for later life and what you build together.</p>' +
+      '<div class="hour-pillars">' +
+        '<div class="pillar"><div class="p-label">Your hour</div><div class="p-kr">시주</div>' +
+          '<div class="hanja">' + pillarText(hA).hanja + '</div><div class="hangul">' + pillarText(hA).hangul + '</div>' +
+          '<div class="meta">' + BRANCHES[hA.branch].animal + ' hour</div></div>' +
+        '<div class="pillar"><div class="p-label">Partner hour</div><div class="p-kr">시주</div>' +
+          '<div class="hanja">' + pillarText(hB).hanja + '</div><div class="hangul">' + pillarText(hB).hangul + '</div>' +
+          '<div class="meta">' + BRANCHES[hB.branch].animal + ' hour</div></div>' +
+      '</div><p style="margin-top:12px">Hour branches: ' + rel.text + '.</p>' +
+      '<p>Sample note: hour pillars here use local clock time without true-solar-time correction; the production engine will apply the correction policy stated on the report.</p>';
+  }
+  if (id === "love-timing"){
+    var spouseA = BRANCHES[a.day.branch], spouseB = BRANCHES[b.day.branch];
+    return '<p>Your spouse palace sits on ' + spouseA.hanja + ' (' + spouseA.animal + '), your partner\'s on ' +
+      spouseB.hanja + ' (' + spouseB.animal + '). In the tradition, years whose branch harmonises with the spouse palace are when the relationship asks for a decision — meeting, committing, or renewing.</p>' +
+      '<p>For this pairing, watch years of the ' + spouseA.animal + ' and ' + spouseB.animal +
+      ' and their harmony partners. Treat them as seasons to talk honestly, not as fate.</p>';
+  }
+  if (id === "conflict"){
+    var rel2 = elementRelation(dmA.element, dmB.element);
+    var lines = {
+      "same":"Two " + ELEMENTS[dmA.element].label + " day masters rarely fight about values — you fight about who leads. Decide domains, not winners.",
+      "a-feeds-b":"You naturally give energy to your partner. The risk is quiet depletion: say what you need before you are empty.",
+      "b-feeds-a":"Your partner naturally gives energy to you. The risk is taking it for granted: name your gratitude out loud.",
+      "a-controls-b":"Your element presses on your partner's. Advice from you can land as control; ask before fixing.",
+      "b-controls-a":"Your partner's element presses on yours. Silence from you can land as distance; answer before withdrawing."
+    };
+    return '<p>' + lines[rel2.kind] + '</p><p>The sentence that ends most arguments for this pairing: ' +
+      '"I am on your side — help me understand the part I am missing."</p>';
+  }
+  if (id === "yearly"){
+    var now = new Date();
+    var yp = yearPillar(now.getFullYear(), now.getMonth() + 1, now.getDate());
+    var yEl = STEMS[yp.stem].element;
+    function line(dm, who){
+      var rel = elementRelation(yEl, dm.element);
+      var map = {
+        "same":"a year that mirrors " + who + " — visibility and peer pressure rise together",
+        "a-feeds-b":"the year feeds " + who + " — support arrives; accept it without guilt",
+        "b-feeds-a":who + " feeds the year — output is high; guard rest",
+        "a-controls-b":"the year presses on " + who + " — keep commitments light and paperwork clean",
+        "b-controls-a":who + " can shape the year — a good season to start something deliberate"
+      };
+      return map[rel.kind];
+    }
+    return '<p>This year carries the ' + pillarText(yp).hanja + ' (' + pillarText(yp).hangul + ') pillar, ' +
+      ELEMENTS[yEl].label + ' on top.</p><p>For you: ' + line(dmA, "you") + '.<br>For your partner: ' +
+      line(dmB, "your partner") + '.</p><p>Push together in spring, protect the relationship budget in autumn — outline only; the full report breaks this down by month.</p>';
+  }
+  return "";
+}
+
+function renderResults(r){
+  var a = r.a, b = r.b;
+  var dmA = STEMS[a.day.stem], dmB = STEMS[b.day.stem];
+  var dmRel = elementRelation(dmA.element, dmB.element);
+  var spouse = branchRelation(a.day.branch, b.day.branch);
+  var yearRel = branchRelation(a.year.branch, b.year.branch);
+  var monthRel = branchRelation(a.month.branch, b.month.branch);
+  var countsA = elementCounts(a), countsB = elementCounts(b);
+
+  /* Stage label only — no numeric score is shown, by design. */
+  var harmony = [dmRel, spouse, yearRel, monthRel].filter(function(x){ return x.verdict === "good"; }).length;
+  var stage = harmony >= 2 ? "Strong match" : "Growing match";
+  var stageKr = harmony >= 2 ? "좋은 궁합" : "자라는 궁합";
+
+  var dmLines = {
+    "same":"<p>Both day masters are <b>" + ELEMENTS[dmA.element].label + "</b>. You recognise yourselves in each other — the same weather, the same instincts. The work of this pairing is not understanding; it is making room for two of the same strength.</p>",
+    "a-feeds-b":"<p>Your <b>" + ELEMENTS[dmA.element].label + "</b> feeds your partner's <b>" + ELEMENTS[dmB.element].label + "</b> in the generating cycle (상생). Around you, they grow. Around them, you feel purposeful. This is the classic giver-and-bloomer pairing of the old books.</p>",
+    "b-feeds-a":"<p>Your partner's <b>" + ELEMENTS[dmB.element].label + "</b> feeds your <b>" + ELEMENTS[dmA.element].label + "</b> in the generating cycle (상생). Around them, you grow. Around you, they feel purposeful. This is the classic giver-and-bloomer pairing of the old books.</p>",
+    "a-controls-b":"<p>Your <b>" + ELEMENTS[dmA.element].label + "</b> controls your partner's <b>" + ELEMENTS[dmB.element].label + "</b> in the controlling cycle (상극). You set the frame; they bring the life inside it. Handled gently this is structure, handled carelessly it is pressure.</p>",
+    "b-controls-a":"<p>Your partner's <b>" + ELEMENTS[dmB.element].label + "</b> controls your <b>" + ELEMENTS[dmA.element].label + "</b> in the controlling cycle (상극). They set the frame; you bring the life inside it. Handled gently this is structure, handled carelessly it is pressure.</p>"
+  };
+
+  function branchCard(title, kr, rel, pa, pb, meaning){
+    var ba = BRANCHES[pa.branch], bb = BRANCHES[pb.branch];
+    return relationCard(title, kr, rel.verdict,
+      rel.kind === "chung" ? "Clash · 충" : rel.verdict === "good" ? "Harmony · 합" : "Neutral",
+      '<p><b>' + ba.hanja + ' ' + ba.animal + '</b> meets <b>' + bb.hanja + ' ' + bb.animal + '</b>: ' +
+      rel.text + '.</p><p>' + meaning + '</p>');
+  }
+
+  var strengths = [], friction = [];
+  if (dmRel.verdict === "good") strengths.push("Day masters in a generating or same-element relation — energy moves between you without friction.");
+  else friction.push("Day masters in a controlling relation — one of you frames, the other fills; agree on who decides what.");
+  if (spouse.verdict === "good") strengths.push("Spouse palaces harmonise — the private, everyday layer of the relationship is the strong one.");
+  if (spouse.kind === "chung") friction.push("Spouse palaces clash — attraction is real, and so are the arguments. Short, honest, repaired quickly is the pattern to build.");
+  if (yearRel.verdict === "good") strengths.push("Year branches harmonise — families, backgrounds and social worlds tend to accept each other.");
+  if (yearRel.kind === "chung") friction.push("Year branches clash — outside pressure (family, work, distance) tests this pairing more than the two of you do.");
+  if (monthRel.verdict === "good") strengths.push("Month branches harmonise — daily work rhythms and ambitions point the same way.");
+  if (monthRel.kind === "chung") friction.push("Month branches clash — careers pull in different directions; plan the calendar together, explicitly.");
+  var missingA = Object.keys(countsA).filter(function(el){ return countsA[el] === 0 && countsB[el] > 0; });
+  var missingB = Object.keys(countsB).filter(function(el){ return countsB[el] === 0 && countsA[el] > 0; });
+  if (missingA.length || missingB.length)
+    strengths.push("You supply each other's missing elements (" +
+      missingA.concat(missingB).map(function(el){ return ELEMENTS[el].label; }).join(", ") +
+      ") — the classic reason a chart feels \"completed\" by a partner.");
+  while (strengths.length < 2) strengths.push("A neutral chart pairing takes its colour from effort — nothing here blocks a good relationship.");
+  if (!friction.length) friction.push("No classic clash in the three pillars. The risk for this pairing is comfort: keep choosing each other on purpose.");
+
+  var unlocked = getUnlocked();
+  var deepCards = DEEP_SECTIONS.map(function(s){
+    var isOpen = unlocked.indexOf(s.id) >= 0;
+    return '<article class="card deep-card' + (isOpen ? " unlocked" : "") + '" id="deep-' + s.id + '">' +
+      '<div class="lock" aria-hidden="true">잠금 · LOCKED</div>' +
+      '<h4>' + s.title + ' <span class="kr">' + s.kr + '</span></h4>' +
+      '<p>' + s.teaser + '</p>' +
+      '<div class="deep-content">' + (isOpen ? deepContent(s.id, r) : "") + '</div>' +
+      '<div class="price"><span class="cost"><b>' + s.cost + '</b> credits</span>' +
+      '<button class="btn-unlock" type="button" data-unlock="' + s.id + '" data-cost="' + s.cost + '">Unlock</button></div>' +
+      '</article>';
+  }).join("");
+
+  document.getElementById("results").innerHTML =
+    '<div class="results-head">' +
+      '<div class="stage">' + stage + '<span class="kr">' + stageKr + '</span></div>' +
+      '<p>' + dmA.name + ' meets ' + dmB.name + '. Three pillars each, read card by card below — ' +
+      'the deeper sections open with credits.</p></div>' +
+
+    '<h3 class="section-title">Your three pillars <span class="kr">삼주</span></h3>' +
+    '<div class="grid grid-2">' + personCard("You", "본인", a) + personCard("Your partner", "연인", b) + '</div>' +
+
+    '<h3 class="section-title">The relationship, card by card <span class="kr">궁합 풀이</span></h3>' +
+    '<div class="grid grid-2">' +
+      relationCard("Day master relation", "일간 관계", dmRel.verdict,
+        dmRel.kind === "same" ? "Same element" : dmRel.verdict === "good" ? "Generating · 상생" : "Controlling · 상극",
+        dmLines[dmRel.kind], ELEMENTS[dmA.element].color) +
+      branchCard("Spouse palace", "배우자궁", spouse, a.day, b.day,
+        "The day branch is the spouse palace — the seat of the partner in each chart. This is the layer couples feel at home, away from everyone else.") +
+      branchCard("Year branches", "년지", yearRel, a.year, b.year,
+        "Year branches carry family background and the social world around the couple.") +
+      branchCard("Month branches", "월지", monthRel, a.month, b.month,
+        "Month branches carry work, ambition and the season of life each of you was born into.") +
+    '</div>' +
+
+    '<h3 class="section-title">Five elements <span class="kr">오행 분포</span></h3>' +
+    '<div class="grid grid-2">' +
+      distCard("Your elements", "본인 오행", countsA) +
+      distCard("Partner elements", "연인 오행", countsB) +
+    '</div>' +
+
+    '<h3 class="section-title">Strengths &amp; friction <span class="kr">강점과 마찰</span></h3>' +
+    '<div class="grid grid-2">' +
+      relationCard("What works", "잘 맞는 점", "good", "Strengths",
+        strengths.slice(0, 3).map(function(s){ return "<p>· " + esc(s) + "</p>"; }).join("")) +
+      relationCard("Where it sparks", "부딪히는 점", "watch", "Friction",
+        friction.slice(0, 2).map(function(s){ return "<p>· " + esc(s) + "</p>"; }).join("")) +
+    '</div>' +
+
+    '<h3 class="section-title">Go deeper with credits <span class="kr">크레딧 심화</span></h3>' +
+    '<div class="grid grid-2">' + deepCards + '</div>';
+
+  document.getElementById("results").style.display = "block";
+  bindUnlockButtons();
+}
+
+function toast(msg){
+  var t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  setTimeout(function(){ t.classList.remove("show"); }, 3200);
+}
+
+function openPricing(note){
+  if (note) document.getElementById("pricingSub").textContent = note;
+  document.getElementById("pricingModal").classList.add("open");
+}
+function closePricing(){
+  document.getElementById("pricingModal").classList.remove("open");
+}
+
+function bindUnlockButtons(){
+  var btns = document.querySelectorAll("[data-unlock]");
+  btns.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var id = btn.getAttribute("data-unlock");
+      var cost = parseInt(btn.getAttribute("data-cost"), 10);
+      if (id === "four-pillar" && lastReading && (!lastReading.timeA || !lastReading.timeB)){
+        toast("Enter both birth times first — the hour pillar needs them. No credits spent.");
+        document.getElementById("timeA").focus();
+        return;
+      }
+      var balance = getCredits();
+      if (balance < cost){
+        openPricing("You have " + balance + " credits and this section needs " + cost +
+          ". Choose a pack to keep reading.");
+        return;
+      }
+      setCredits(balance - cost);
+      markUnlocked(id);
+      var card = document.getElementById("deep-" + id);
+      card.classList.add("unlocked");
+      card.querySelector(".deep-content").innerHTML = deepContent(id, lastReading);
+      toast("Unlocked · " + cost + " credits used, " + (balance - cost) + " left.");
+    });
+  });
+}
+
+function init(){
+  setCredits(getCredits());
+  document.getElementById("buyBtn").addEventListener("click", function(){
+    openPricing("Credits unlock the deeper readings — four pillars, love timing, conflict patterns and your yearly fortune.");
+  });
+  document.getElementById("modalClose").addEventListener("click", closePricing);
+  document.getElementById("pricingModal").addEventListener("click", function(e){
+    if (e.target === this) closePricing();
+  });
+  document.querySelectorAll("[data-pack]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var n = parseInt(btn.getAttribute("data-pack"), 10);
+      setCredits(getCredits() + n);
+      closePricing();
+      toast(n + " demo credits added. Payment is not connected in this sample.");
+    });
+  });
+  document.getElementById("resetBtn").addEventListener("click", function(){
+    localStorage.removeItem(CREDIT_KEY);
+    localStorage.removeItem(UNLOCK_KEY);
+    setCredits(getCredits());
+    toast("Demo reset — 3 free credits restored.");
+  });
+  document.getElementById("readBtn").addEventListener("click", function(){
+    var dateA = document.getElementById("dateA").value;
+    var dateB = document.getElementById("dateB").value;
+    var err = document.getElementById("formError");
+    if (!dateA || !dateB){
+      err.textContent = "Please enter both birth dates.";
+      err.style.display = "block";
+      return;
+    }
+    err.style.display = "none";
+    lastReading = {
+      a: computePillars(dateA),
+      b: computePillars(dateB),
+      timeA: document.getElementById("timeA").value,
+      timeB: document.getElementById("timeB").value
+    };
+    renderResults(lastReading);
+    document.getElementById("results").scrollIntoView({behavior:"smooth"});
+  });
+}
+
+if (typeof document !== "undefined") init();
+if (typeof module !== "undefined" && module.exports){
+  module.exports = {computePillars:computePillars, dayPillar:dayPillar, pillarText:pillarText,
+    monthPillar:monthPillar, yearPillar:yearPillar, hourPillar:hourPillar};
+}
+</script>
+</body>
+</html>
